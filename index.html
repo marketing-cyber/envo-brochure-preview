@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ENVO Plug &amp; Play Lighting — Flipbook</title>
+<style>
+:root{--bg:#1b1f22;--bar:#0f1214;--fg:#e8eaeb;--mute:#8b9396;--accent:#AEC90B}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--fg);font:13px/1.4 Inter,-apple-system,Helvetica,Arial,sans-serif;overflow:hidden}
+header{height:48px;background:var(--bar);display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #2a2f33}
+header .title{font-weight:600;letter-spacing:.02em;margin-right:auto}
+header .title span{color:var(--accent)}
+button,.btn{background:none;border:1px solid #3a4146;color:var(--fg);height:30px;min-width:30px;padding:0 10px;border-radius:2px;cursor:pointer;font:inherit;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--accent)}
+button:disabled{opacity:.35;cursor:default}
+#pageInput{width:44px;height:30px;background:#0b0d0e;border:1px solid #3a4146;color:var(--fg);text-align:center;font:inherit}
+#stage{position:absolute;top:48px;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;perspective:2600px;overflow:hidden}
+#stage.thumbs-open{right:200px}
+#book{position:relative;transition:transform .35s ease;transform-origin:center center}
+#book.zoom{cursor:zoom-out}
+.side{position:absolute;top:0;height:100%;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.45);overflow:hidden}
+.side img{width:100%;height:100%;display:block;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.side.left{left:0}.side.right{right:0}
+.side.left::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(0,0,0,.18),rgba(0,0,0,0) 6%)}
+.side.right::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.18),rgba(0,0,0,0) 6%)}
+.leaf{position:absolute;top:0;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.1,.2,1);z-index:5}
+.leaf .face{position:absolute;inset:0;backface-visibility:hidden;background:#fff;overflow:hidden}
+.leaf .face img{width:100%;height:100%;display:block;object-fit:cover}
+.leaf .back{transform:rotateY(180deg)}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:88px;background:rgba(0,0,0,.25);border:none;color:#fff;font-size:28px;z-index:10}
+.nav:hover{background:rgba(0,0,0,.5)}
+#prev{left:8px}#next{right:8px}
+#stage.thumbs-open #next{right:8px}
+#thumbs{position:absolute;top:48px;right:0;bottom:0;width:200px;background:var(--bar);border-left:1px solid #2a2f33;overflow-y:auto;padding:12px;display:none}
+#thumbs.open{display:block}
+#thumbs .t{display:flex;gap:2px;margin-bottom:14px;cursor:pointer;justify-content:center;flex-wrap:wrap}
+#thumbs .t img{width:72px;height:auto;display:block;outline:1px solid #2a2f33}
+#thumbs .t.cur img{outline:2px solid var(--accent)}
+#thumbs .t small{width:100%;text-align:center;color:var(--mute);margin-top:4px}
+.hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);color:var(--mute);font-size:11px;pointer-events:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="title">ENVO <span>Plug &amp; Play Lighting</span></div>
+  <button id="first" title="First page">⏮</button>
+  <button id="prevB" title="Previous (←)">‹</button>
+  <input id="pageInput" aria-label="Page"> <span id="pageTotal" style="color:var(--mute)"></span>
+  <button id="nextB" title="Next (→)">›</button>
+  <button id="last" title="Last page">⏭</button>
+  <button id="zoomB" title="Zoom (Z)">Zoom</button>
+  <button id="thumbB" title="Thumbnails (T)">Pages</button>
+  <a class="btn" id="dl" href="ENVO_PlugPlay_Lighting_Brochure_v11.pdf" download>Download PDF</a>
+</header>
+<div id="stage">
+  <button class="nav" id="prev" aria-label="Previous">‹</button>
+  <div id="book"></div>
+  <button class="nav" id="next" aria-label="Next">›</button>
+  <div class="hint">← → keys · click page edge to turn · Z zoom · T pages</div>
+</div>
+<aside id="thumbs"></aside>
+<script>
+const N = 20;                         // pages
+const src = i => `pages/p-${i}.jpg`;  // 1-based
+const thumb = i => `pages/t-${i}.jpg`;
+const RATIO = 297/210;
+// views: [1], [2,3], [4,5], [6,7], [8]
+const views = [[1]]; for (let p = 2; p < N; p += 2) views.push(p + 1 <= N - 1 ? [p, p + 1] : [p]); if (N % 2 === 0) views.push([N]); 
+let v = 0, busy = false, zoom = false, single = false;
+const book = document.getElementById('book'), stage = document.getElementById('stage');
+for (let i = 1; i <= N; i++) { const im = new Image(); im.src = src(i); }
+
+function size() {
+  single = stage.clientWidth < 760;
+  const H = stage.clientHeight - 40, W = stage.clientWidth - 120;
+  let ph = H, pw = ph / RATIO;
+  const cols = single ? 1 : 2;
+  if (pw * cols > W) { pw = W / cols; ph = pw * RATIO; }
+  return { pw, ph, cols };
+}
+function pagesOf(idx) { return single ? [idx + 1] : views[idx]; }
+function count() { return single ? N : views.length; }
+function render() {
+  const { pw, ph, cols } = size();
+  book.style.width = (pw * cols) + 'px'; book.style.height = ph + 'px';
+  book.innerHTML = '';
+  const ps = pagesOf(v);
+  if (single) add(ps[0], 'right', pw, 0);
+  else if (ps.length === 2) { add(ps[0], 'left', pw); add(ps[1], 'right', pw); }
+  else if (ps[0] === 1) add(1, 'right', pw);     // cover on the right
+  else add(ps[0], 'left', pw);                     // back cover on the left
+  ui();
+}
+function add(p, cls, pw, l) {
+  const d = document.createElement('div'); d.className = 'side ' + cls; d.style.width = pw + 'px';
+  if (single) d.style.left = '0';
+  d.innerHTML = `<img src="${src(p)}" alt="Page ${p}">`; book.appendChild(d); return d;
+}
+function ui() {
+  const ps = pagesOf(v);
+  document.getElementById('pageInput').value = ps.join('–');
+  document.getElementById('pageTotal').textContent = '/ ' + N;
+  const atStart = v === 0, atEnd = v === count() - 1;
+  ['prev', 'prevB', 'first'].forEach(id => document.getElementById(id).disabled = atStart);
+  ['next', 'nextB', 'last'].forEach(id => document.getElementById(id).disabled = atEnd);
+  document.querySelectorAll('#thumbs .t').forEach((t, i) => t.classList.toggle('cur', single ? views[i].includes(v + 1) : i === v));
+}
+function go(target, animate = true) {
+  if (busy || target < 0 || target >= count() || target === v) return;
+  if (!animate || single || Math.abs(target - v) !== 1 || zoom) { v = target; render(); return; }
+  busy = true;
+  const { pw } = size(); const fwd = target > v;
+  const cur = pagesOf(v), nxt = pagesOf(target);
+  // static under-layer: what is revealed
+  render(); // current view
+  const sides = book.querySelectorAll('.side');
+  if (fwd) {
+    // right side becomes next view's right page underneath
+    const under = nxt.length === 2 ? nxt[1] : (nxt[0] === N ? null : nxt[0]);
+    const r = book.querySelector('.side.right');
+    if (r) { if (under) r.querySelector('img').src = src(under); else r.remove(); }
+    else if (under) add(under, 'right', pw);
+    const front = cur[cur.length - 1], back = nxt[0];
+    leaf(front, back, pw, 'right', -180);
+  } else {
+    const under = nxt.length === 2 ? nxt[0] : (nxt[0] === 1 ? null : nxt[0]);
+    const l = book.querySelector('.side.left');
+    if (l) { if (under) l.querySelector('img').src = src(under); else l.remove(); }
+    else if (under) add(under, 'left', pw);
+    const front = cur[0], back = nxt[nxt.length - 1];
+    leaf(front, back, pw, 'left', 180);
+  }
+  setTimeout(() => { v = target; busy = false; render(); }, 720);
+}
+function leaf(front, back, pw, from, deg) {
+  const lf = document.createElement('div'); lf.className = 'leaf'; lf.style.width = pw + 'px';
+  if (from === 'right') { lf.style.left = pw + 'px'; lf.style.transformOrigin = 'left center'; }
+  else { lf.style.left = '0'; lf.style.transformOrigin = 'right center'; }
+  lf.innerHTML = `<div class="face"><img src="${src(front)}"></div><div class="face back"><img src="${src(back)}"></div>`;
+  book.appendChild(lf);
+  requestAnimationFrame(() => requestAnimationFrame(() => lf.style.transform = `rotateY(${deg}deg)`));
+}
+function toggleZoom() { zoom = !zoom; book.classList.toggle('zoom', zoom); book.style.transform = zoom ? 'scale(1.8)' : ''; stage.style.overflow = zoom ? 'auto' : 'hidden'; }
+// thumbnails
+const th = document.getElementById('thumbs');
+views.forEach((vw, i) => { const t = document.createElement('div'); t.className = 't';
+  t.innerHTML = vw.map(p => `<img src="${thumb(p)}" alt="Page ${p}">`).join('') + `<small>${vw.join('–')}</small>`;
+  t.onclick = () => go(single ? vw[0] - 1 : i, false); th.appendChild(t); });
+// events
+document.getElementById('prev').onclick = document.getElementById('prevB').onclick = () => go(v - 1);
+document.getElementById('next').onclick = document.getElementById('nextB').onclick = () => go(v + 1);
+document.getElementById('first').onclick = () => go(0, false);
+document.getElementById('last').onclick = () => go(count() - 1, false);
+document.getElementById('zoomB').onclick = toggleZoom;
+document.getElementById('thumbB').onclick = () => { th.classList.toggle('open'); stage.classList.toggle('thumbs-open'); render(); };
+document.getElementById('pageInput').onchange = e => { const p = parseInt(e.target.value, 10); if (p >= 1 && p <= N) go(single ? p - 1 : views.findIndex(x => x.includes(p)), false); else ui(); };
+book.addEventListener('click', e => { if (zoom) { toggleZoom(); return; } const r = book.getBoundingClientRect(); (e.clientX - r.left > r.width / 2) ? go(v + 1) : go(v - 1); });
+book.addEventListener('dblclick', e => { e.preventDefault(); });
+document.addEventListener('keydown', e => { if (e.target.id === 'pageInput') return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') go(v + 1); else if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(v - 1);
+  else if (e.key === 'Home') go(0, false); else if (e.key === 'End') go(count() - 1, false);
+  else if (e.key.toLowerCase() === 'z') toggleZoom(); else if (e.key.toLowerCase() === 't') document.getElementById('thumbB').click(); });
+let sx = null; book.addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
+book.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(dx < 0 ? v + 1 : v - 1); sx = null; });
+window.addEventListener('resize', () => { const p = pagesOf(v)[0]; const was = single; size(); if (was !== single) v = single ? p - 1 : views.findIndex(x => x.includes(p)); render(); });
+const h = parseInt(location.hash.slice(1), 10); if (h) { size(); v = single ? h - 1 : Math.max(0, views.findIndex(x => x.includes(h))); }
+render();
+</script>
+</body>
+</html>
