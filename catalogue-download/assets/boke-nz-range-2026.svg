@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 594" width="420" height="594" role="img" aria-labelledby="t d">
+  <title id="t">Wellforces BOKE New Zealand Range Booklet 2026</title>
+  <desc id="d">Catalogue cover: BOKE New Zealand LED Driver Range, 2026 Edition. DALI-2 constant voltage and constant current, five stocked series. Wellforces Ltd.</desc>
+  <defs>
+    <pattern id="grid-fine" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M14 0H0V14" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="0.5"/>
+    </pattern>
+    <pattern id="grid-major" width="70" height="70" patternUnits="userSpaceOnUse">
+      <path d="M70 0H0V70" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <!-- Base -->
+  <rect width="420" height="594" fill="#0E2944"/>
+  <rect x="0" y="0" width="420" height="380" fill="url(#grid-fine)"/>
+  <rect x="0" y="0" width="420" height="380" fill="url(#grid-major)"/>
+
+  <!-- Top rule + header -->
+  <rect x="28" y="28" width="364" height="0.8" fill="#FFFFFF" fill-opacity="0.35"/>
+  <text x="28" y="48" font-family="'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="600" fill="#FFFFFF" fill-opacity="0.85" letter-spacing="1.2">WELLFORCES LTD.</text>
+  <text x="392" y="48" text-anchor="end" font-family="'IBM Plex Mono', Menlo, monospace" font-size="8.5" fill="#FFFFFF" fill-opacity="0.6">NZ RANGE / 2026</text>
+
+  <!-- Technical driver drawing (linework, centred) -->
+  <g transform="translate(70 104)" fill="none" stroke="#FFFFFF" stroke-width="1">
+    <!-- driver body -->
+    <rect x="0" y="40" width="280" height="96" rx="3" stroke-opacity="0.9"/>
+    <rect x="10" y="50" width="260" height="76" rx="2" stroke-opacity="0.25"/>
+    <!-- terminal blocks -->
+    <g stroke-opacity="0.8">
+      <rect x="18" y="62" width="36" height="52" rx="1.5"/>
+      <line x1="18" y1="75" x2="54" y2="75"/><line x1="18" y1="88" x2="54" y2="88"/><line x1="18" y1="101" x2="54" y2="101"/>
+      <rect x="226" y="62" width="36" height="52" rx="1.5"/>
+      <line x1="226" y1="75" x2="262" y2="75"/><line x1="226" y1="88" x2="262" y2="88"/><line x1="226" y1="101" x2="262" y2="101"/>
+    </g>
+    <!-- label plate -->
+    <rect x="76" y="66" width="128" height="44" rx="1.5" stroke="#4F80B2" stroke-width="1.2"/>
+    <line x1="84" y1="80" x2="160" y2="80" stroke-opacity="0.5"/>
+    <line x1="84" y1="88" x2="186" y2="88" stroke-opacity="0.3"/>
+    <line x1="84" y1="96" x2="172" y2="96" stroke-opacity="0.3"/>
+    <!-- mounting tabs -->
+    <rect x="-14" y="80" width="14" height="16" rx="1.5" stroke-opacity="0.6"/>
+    <rect x="280" y="80" width="14" height="16" rx="1.5" stroke-opacity="0.6"/>
+    <!-- dimension lines -->
+    <g stroke-opacity="0.45" stroke-width="0.6">
+      <line x1="0" y1="18" x2="280" y2="18"/>
+      <line x1="0" y1="12" x2="0" y2="34"/><line x1="280" y1="12" x2="280" y2="34"/>
+      <line x1="300" y1="40" x2="300" y2="136"/>
+      <line x1="294" y1="40" x2="306" y2="40"/><line x1="294" y1="136" x2="306" y2="136"/>
+    </g>
+  </g>
+  <g font-family="'IBM Plex Mono', Menlo, monospace" font-size="7.5" fill="#FFFFFF" fill-opacity="0.55">
+    <text x="210" y="118" text-anchor="middle">L</text>
+    <text x="384" y="196" text-anchor="middle">H</text>
+  </g>
+  <!-- output waveform: CV / CC -->
+  <g transform="translate(70 270)" fill="none" stroke-width="1.2">
+    <path d="M0 40 H60 V10 H280" stroke="#4F80B2"/>
+    <path d="M0 40 H60 L90 22 H280" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="3 3"/>
+    <line x1="0" y1="52" x2="280" y2="52" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="0.6"/>
+  </g>
+  <g font-family="'IBM Plex Mono', Menlo, monospace" font-size="7.5" fill="#FFFFFF" fill-opacity="0.65">
+    <text x="354" y="276" text-anchor="end">CV</text>
+    <text x="354" y="288" text-anchor="end" fill-opacity="0.45">CC</text>
+    <text x="70" y="338">DALI-2</text>
+    <text x="350" y="338" text-anchor="end">IEC 62386</text>
+  </g>
+
+  <!-- Lower title block -->
+  <rect x="0" y="380" width="420" height="214" fill="#0B2239"/>
+  <rect x="28" y="380" width="56" height="3" fill="#4F80B2"/>
+
+  <text x="28" y="438" font-family="'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif" font-size="52" font-weight="700" fill="#FFFFFF" letter-spacing="2">BOKE</text>
+  <text x="28" y="466" font-family="'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="500" fill="#FFFFFF">New Zealand LED Driver Range</text>
+  <text x="28" y="486" font-family="'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#A9C1DA">2026 Edition</text>
+
+  <rect x="28" y="506" width="364" height="0.6" fill="#FFFFFF" fill-opacity="0.2"/>
+  <text x="28" y="524" font-family="'IBM Plex Mono', Menlo, monospace" font-size="8.6" fill="#FFFFFF" fill-opacity="0.75">DALI-2 Constant Voltage &amp; Constant Current · 5 Stocked Series</text>
+
+  <text x="28" y="566" font-family="'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">Wellforces Ltd.</text>
+  <text x="392" y="566" text-anchor="end" font-family="'IBM Plex Mono', Menlo, monospace" font-size="8" fill="#FFFFFF" fill-opacity="0.5">wellforces.co.nz</text>
+</svg>
