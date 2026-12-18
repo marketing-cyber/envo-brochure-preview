@@ -11,23 +11,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0E2944; --blue:#4F80B2; --blue-hover:#3A6A9B; --grey:#929497;
-  --ink:#2A2B2A; --muted:#5A6470; --white:#FFFFFF; --surface:#F4F5F7;
-  --line:#E2E6EA; --stage:#F3F5F7; --body:#4B5563; --btn-line:#CBD5E1;
+  /* Page palette (restrained B2B, blends into wellforces.co.nz) */
+  --blue:#4F80B2; --blue-hover:#3D6694;
+  --ink:#1A1D21; --muted:#5B636E; --white:#FFFFFF;
+  --line:#E5E7EB; --line-hover:#CBD5E1; --btn-line:#D1D5DB; --stage:#F7F8FA;
+  /* Reader-only tokens (sample inside pages + dark reader chrome) */
+  --navy:#1A1D21; --grey:#8A929C; --body:#3F4650; --surface:#F7F8FA;
   --reader-bar:#151D26; --reader-stage:#1E2834;
-  --r-xs:2px; --r-sm:4px; --r:6px;
+  --r-sm:4px; --r:6px;
   --font:'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --mono:'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
-  --header-h:68px;
+  /* 0 by default: the Shopify theme overrides this if its store header is sticky */
+  --header-h:0px;
   --gutter:32px;
-  --book-shadow:
-    0 1px 1px rgba(14,41,68,.10),
-    0 3px 6px rgba(14,41,68,.08),
-    0 12px 24px -6px rgba(14,41,68,.22);
-  --book-shadow-hover:
-    0 1px 1px rgba(14,41,68,.10),
-    0 6px 12px rgba(14,41,68,.10),
-    0 22px 36px -10px rgba(14,41,68,.30);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -36,101 +32,80 @@ img{display:block;max-width:100%}
 button,input,select{font:inherit;color:inherit}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.wrap{max-width:1376px;margin:0 auto;padding:0 var(--gutter)}
 .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* Header */
-.site-header{position:sticky;top:0;z-index:30;background:var(--white);border-bottom:1px solid var(--line);height:var(--header-h)}
-.site-header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.logo img{height:30px;width:auto}
-.nav{display:flex;gap:32px}
-.nav a{text-decoration:none;font-size:14.5px;font-weight:500;color:var(--muted);padding:22px 0;border-bottom:2px solid transparent}
-.nav a:hover{color:var(--navy)}
-.nav a[aria-current="page"]{color:var(--navy);border-bottom-color:var(--blue)}
-.menu-btn{display:none;align-items:center;gap:8px;height:36px;padding:0 12px;background:none;border:1px solid var(--line);border-radius:var(--r-sm);font-size:14px;font-weight:500;color:var(--navy);cursor:pointer}
+/* Inner Shopify section content only: the store's own header and footer wrap this */
+#main{max-width:1280px;margin:0 auto;padding:0 var(--gutter);background:var(--white)}
 
-/* Page header */
-.page-head{padding:44px 0 28px}
-.page-head h1{margin:0 0 8px;font-size:32px;line-height:1.15;font-weight:700;color:var(--navy);letter-spacing:-.01em}
-.page-head p{margin:0;max-width:640px;font-size:16px;color:var(--muted)}
+/* Page heading */
+.page-head{padding:32px 0 20px}
+.page-head h1{margin:0 0 6px;font-size:28px;line-height:1.2;font-weight:700;color:var(--ink)}
+.page-head p{margin:0;font-size:15px;color:var(--muted)}
 
 /* Filter bar */
-.filter-bar{position:sticky;top:var(--header-h);z-index:20;background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.filter-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:56px}
-.tabs{display:flex;gap:22px;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.filter-bar{position:sticky;top:var(--header-h);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:52px;background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:20px;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;height:56px;padding:0;background:none;border:0;border-bottom:2px solid transparent;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap}
-.tab:hover{color:var(--navy)}
-.tab[aria-pressed="true"]{color:var(--navy);font-weight:600;border-bottom-color:var(--blue)}
-.tab .n{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--grey);margin-left:2px}
+.tab{flex:0 0 auto;height:52px;padding:0;background:none;border:0;border-bottom:2px solid transparent;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab[aria-pressed="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--blue)}
+.tab .n{font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
 .tools{display:flex;align-items:center;gap:12px;flex:0 0 auto}
-.count{font-size:13px;color:var(--muted);white-space:nowrap}
-.search{position:relative;width:200px}
-.search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--grey);pointer-events:none}
-.search input{width:100%;height:36px;padding:0 10px 0 32px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--white);font-size:14px;color:var(--ink)}
-.search input::placeholder{color:var(--grey)}
-.search input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,128,178,.15)}
-.brand-select{flex:0 0 auto;height:36px;max-width:100%;margin:0;padding:0 34px 0 12px;border:1px solid var(--line);border-radius:var(--r-sm);
-  background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' fill='none' stroke='%235A6470' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center/12px 12px;
-  font:13.5px/14px var(--font);color:var(--ink);cursor:pointer;-webkit-appearance:none;-moz-appearance:none;appearance:none;text-overflow:ellipsis}
+.count{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.search{position:relative;width:184px}
+.search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search input{width:100%;height:36px;padding:0 10px 0 32px;border:1px solid var(--btn-line);border-radius:var(--r-sm);background:var(--white);font-size:14px;color:var(--ink)}
+.search input::placeholder{color:#8A929C}
+.search input:focus{outline:none;border-color:var(--blue)}
+.brand-select{flex:0 0 auto;height:36px;max-width:100%;margin:0;padding:0 34px 0 12px;border:1px solid var(--btn-line);border-radius:var(--r-sm);
+  background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' fill='none' stroke='%235B636E' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center/12px 12px;
+  font:14px/16px var(--font);color:var(--ink);cursor:pointer;-webkit-appearance:none;-moz-appearance:none;appearance:none}
 .brand-select::-ms-expand{display:none}
-.brand-select:hover{border-color:var(--btn-line)}
-.brand-select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,128,178,.15)}
+.brand-select:hover{border-color:var(--line-hover)}
+.brand-select:focus{outline:none;border-color:var(--blue)}
 
 /* Grid */
-.catalogues{padding:32px 0 64px}
-.grid{--cols:1;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:24px;list-style:none;margin:0;padding:0}
+.catalogues{padding:24px 0 56px}
+.grid{--cols:1;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
 .grid>li{display:flex;min-width:0}
 .grid>li[hidden]{display:none}
-@media (min-width:560px){.grid{--cols:2;gap:20px}}
-@media (min-width:900px){.grid{--cols:3;gap:24px}}
-@media (min-width:1280px){.grid{--cols:4}}
-.empty{display:none;padding:56px 0;text-align:center;color:var(--muted)}
+@media (min-width:560px){.grid{--cols:2}}
+@media (min-width:900px){.grid{--cols:3}}
+@media (min-width:1200px){.grid{--cols:4}}
+.empty{display:none;padding:48px 0;text-align:center;color:var(--muted)}
 .empty.is-on{display:block}
 .empty button{margin-top:12px}
 
-/* Card */
-.card{display:flex;flex-direction:column;width:100%;min-width:0;background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .2s}
-.card:hover{border-color:var(--btn-line)}
-.cover-stage{display:flex;justify-content:center;align-items:center;padding:28px 0 26px;background:var(--stage);border:0;border-bottom:1px solid var(--line);cursor:pointer;width:100%}
-.book{position:relative;width:82%;aspect-ratio:210/297;border-radius:1px 2px 2px 1px;overflow:hidden;background:#DDE2E7;box-shadow:var(--book-shadow);transition:transform .25s ease, box-shadow .25s ease}
+/* Card: flat, hairline border, no floating shadow */
+.card{display:flex;flex-direction:column;width:100%;min-width:0;background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .15s}
+.card:hover{border-color:var(--line-hover)}
+.cover-stage{display:flex;justify-content:center;align-items:center;width:100%;padding:24px 0;margin:0;background:var(--stage);border:0;border-bottom:1px solid var(--line);cursor:pointer}
+.book{display:block;width:70%;aspect-ratio:210/297;overflow:hidden;background:#ECEFF3;border:1px solid rgba(15,23,42,.08);box-shadow:0 1px 3px rgba(15,23,42,.08)}
 .book img{width:100%;height:100%;object-fit:cover}
-/* spine edge shading */
-.book::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,rgba(0,0,0,.20) 0,rgba(255,255,255,.14) 2px,rgba(0,0,0,.08) 5px,rgba(0,0,0,0) 12px);
-  box-shadow:inset 0 0 0 1px rgba(14,41,68,.06)}
-.cover-stage:hover .book,.cover-stage:focus-visible .book{transform:translateY(-3px);box-shadow:var(--book-shadow-hover)}
-.card-body{display:flex;flex-direction:column;flex:1;min-width:0;padding:16px 18px 18px}
-.meta{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin-bottom:6px;font-size:13px}
-.brand{color:var(--blue);font-weight:600}
-.brand .year{color:var(--muted);font-weight:400}
-.size{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
-.title{margin:0 0 6px;font-size:16px;line-height:1.35;font-weight:600;color:var(--navy)}
-.summary{margin:0 0 16px;font-size:13.5px;line-height:1.5;color:var(--body);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-body{display:flex;flex-direction:column;flex:1;min-width:0;padding:16px}
+.meta{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin-bottom:6px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.size{white-space:nowrap}
+.title{margin:0 0 4px;font-size:16px;line-height:1.35;font-weight:600;color:var(--ink)}
+/* Full sentence, never clamped or truncated */
+.summary{margin:0 0 16px;font-size:14px;line-height:1.5;color:var(--muted)}
 .actions{position:relative;display:flex;gap:8px;margin-top:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1 1 0;min-width:0;height:38px;padding:0 12px;border-radius:var(--r-sm);font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
-.btn-primary{background:var(--navy);color:var(--white);border:1px solid var(--navy)}
-.btn-primary:hover{background:var(--blue);border-color:var(--blue)}
-.btn-secondary{background:var(--white);color:var(--navy);border:1px solid var(--btn-line)}
-.btn-secondary:hover{border-color:var(--navy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;height:38px;padding:0 12px;border-radius:var(--r-sm);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.btn-primary{background:var(--blue);color:var(--white);border:1px solid var(--blue)}
+.btn-primary:hover{background:var(--blue-hover);border-color:var(--blue-hover)}
+.btn-secondary{background:var(--white);color:var(--ink);border:1px solid var(--btn-line)}
+.btn-secondary:hover{border-color:var(--ink)}
 .btn-secondary[data-pdf-status="pending"]{color:var(--muted)}
-.inline-toast{position:absolute;left:0;right:0;bottom:calc(100% + 8px);padding:8px 10px;background:#EEF3F8;border:1px solid #D3DFEB;border-radius:var(--r-sm);font-size:12.5px;line-height:1.35;color:var(--navy);opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .2s,transform .2s}
-.inline-toast.is-on{opacity:1;transform:none}
-
-/* Footer */
-.site-footer{border-top:1px solid var(--line);background:var(--surface);padding:28px 0 36px;font-size:13px;color:var(--muted)}
-.site-footer p{margin:0 0 6px;max-width:760px}
-.site-footer strong{color:var(--navy);font-weight:600}
+.inline-toast{position:absolute;left:0;right:0;bottom:calc(100% + 8px);padding:8px 10px;background:var(--white);border:1px solid var(--btn-line);border-radius:var(--r-sm);font-size:13px;line-height:1.35;color:var(--ink);opacity:0;pointer-events:none;transition:opacity .2s}
+.inline-toast.is-on{opacity:1}
 
 /* Responsive */
-/* Below 1360px the five tabs plus count, brand dropdown, and search no longer fit
+/* Below 1280px the five tabs plus count, brand dropdown, and search no longer fit
    on one row: tabs get their own (scrollable) row; search, brand, and count sit on
    a second row. */
-@media (max-width:1359px){
-  .filter-bar .wrap{flex-direction:column;align-items:stretch;gap:0;padding:0}
-  .tabs{padding:0 var(--gutter);gap:24px}
+@media (max-width:1279px){
+  .filter-bar{flex-direction:column;align-items:stretch;gap:0}
   .tab{height:48px}
-  .tools{padding:10px var(--gutter);border-top:1px solid var(--line);gap:12px}
+  .tools{padding:10px 0;border-top:1px solid var(--line)}
   .search{flex:1 1 auto;width:auto;min-width:0;max-width:360px;order:-2}
   .brand-select{order:-1}
   .count{margin-left:auto}
@@ -138,33 +113,28 @@ a{color:inherit}
 @media (max-width:899px){
   :root{--gutter:24px}
 }
-@media (max-width:719px){
-  :root{--header-h:58px}
-  .nav{display:none}
-  .menu-btn{display:inline-flex}
-  .logo img{height:26px}
-}
 @media (max-width:559px){
   :root{--gutter:16px}
-  .page-head{padding:28px 0 20px}
-  .page-head h1{font-size:26px}
-  .page-head p{font-size:15px}
+  .page-head{padding:24px 0 16px}
+  .page-head h1{font-size:24px}
+  .tabs{gap:20px}
+  .tab{height:46px}
   .tools{flex-wrap:wrap;gap:8px 10px}
   .search{flex:1 1 100%;max-width:none}
+  .search input,.brand-select{height:42px;font-size:16px}
   .brand-select{flex:1 1 auto;min-width:0;width:auto}
   .count{flex:0 0 auto}
-  .catalogues{padding:16px 0 48px}
+  .catalogues{padding:16px 0 40px}
   .grid{gap:12px}
   .card{flex-direction:row;gap:14px;padding:12px}
-  .cover-stage{flex:0 0 92px;width:92px;padding:0;background:none;border:0;align-items:flex-start}
+  .cover-stage{flex:0 0 88px;width:88px;padding:0;background:none;border:0;align-items:flex-start}
   .book{width:100%}
   .card-body{padding:0}
-  .meta{font-size:12px;margin-bottom:4px;gap:0 8px}
-  .size{font-size:11px}
-  .title{font-size:15px;margin-bottom:4px}
-  .summary{font-size:13px;-webkit-line-clamp:1;margin-bottom:10px}
-  .actions{gap:6px}
-  .btn{height:32px;font-size:12.5px;padding:0 8px}
+  .meta{font-size:12.5px;margin-bottom:4px;gap:0 8px}
+  .title{font-size:15px}
+  .summary{font-size:13.5px;margin-bottom:12px}
+  .actions{gap:8px}
+  .btn{height:40px;font-size:13.5px;padding:0 8px}
 }
 
 /* ---------- Flipbook reader (pdf.js Option 3 mock) ---------- */
@@ -174,7 +144,7 @@ a{color:inherit}
 .fb-shell{position:relative;display:flex;flex-direction:column;width:100%;max-width:1480px;margin:0 auto;border-radius:var(--r);overflow:hidden;background:var(--reader-stage);box-shadow:0 30px 80px rgba(0,0,0,.5);color:#E6EBF0}
 .fb-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:10px 16px 10px 20px;background:var(--reader-bar);border-bottom:1px solid rgba(255,255,255,.07)}
 .fb-id{min-width:0}
-.fb-id h2{margin:0;font-size:15px;font-weight:600;line-height:1.3;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb-id h2{margin:0;font-size:15px;font-weight:600;line-height:1.3;color:#FFFFFF;overflow-wrap:anywhere}
 .fb-id .fb-meta{font-size:12.5px;color:#9AA8B6}
 .fb-controls{display:flex;align-items:center;gap:10px;flex:0 0 auto}
 .fb-spread{font-family:var(--mono);font-size:12px;color:#C3CDD7;min-width:128px;text-align:center}
@@ -264,72 +234,39 @@ a{color:inherit}
 </head>
 <body>
 <div class="site" id="site">
-  <header class="site-header">
-    <div class="wrap">
-      <a class="logo" href="https://wellforces.co.nz/" aria-label="Wellforces home"><img src="assets/wf-logo-full.svg" alt="Wellforces" width="152" height="30"></a>
-      <nav class="nav" aria-label="Main">
-        <a href="#">Products</a>
-        <a href="#">Solutions</a>
-        <a href="#" aria-current="page">Catalogues</a>
-        <a href="#">Contact</a>
-      </nav>
-      <button class="menu-btn" type="button" aria-label="Open menu">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
-        Menu
-      </button>
-    </div>
-  </header>
-
   <main id="main">
-    <section class="page-head">
-      <div class="wrap">
-        <h1>Product Catalogues</h1>
-        <p>Browse online or download technical catalogues across our stocked power, lighting, enclosure, and wiring device brands.</p>
-      </div>
-    </section>
+    <div class="page-head">
+      <h1>Product Catalogues</h1>
+      <p>View online or download current technical catalogues for our stocked brands.</p>
+    </div>
 
     <div class="filter-bar">
-      <div class="wrap">
-        <div class="tabs" id="tabs" role="group" aria-label="Filter catalogues by category"></div>
-        <div class="tools">
-          <span class="count" id="count" aria-live="polite">12 catalogues</span>
-          <select id="brand-filter" class="brand-select" aria-label="Filter catalogues by brand">
-            <option value="">All Brands</option>
-            <option value="Mean Well">Mean Well</option>
-            <option value="Lifud">Lifud</option>
-            <option value="BOKE">BOKE</option>
-            <option value="ENVO">ENVO</option>
-            <option value="Archilight">Archilight</option>
-            <option value="Wellforces Enclosures">Wellforces Enclosures</option>
-            <option value="Vimar">Vimar</option>
-          </select>
-          <label class="search">
-            <span class="visually-hidden">Search catalogues by brand or title</span>
-            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5"/></svg>
-            <input type="search" id="search" placeholder="Search brand or title" autocomplete="off">
-          </label>
-        </div>
+      <div class="tabs" id="tabs" role="group" aria-label="Filter catalogues by category"></div>
+      <div class="tools">
+        <span class="count" id="count" aria-live="polite">9 catalogues</span>
+        <select id="brand-filter" class="brand-select" aria-label="Filter catalogues by brand">
+          <option value="">All Brands</option>
+          <option value="Mean Well">Mean Well</option>
+          <option value="Wellforces Enclosures">Wellforces Enclosures</option>
+          <option value="ENVO">ENVO</option>
+          <option value="Vimar">Vimar</option>
+        </select>
+        <label class="search">
+          <span class="visually-hidden">Search catalogues by brand or title</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5"/></svg>
+          <input type="search" id="search" placeholder="Search catalogues" autocomplete="off">
+        </label>
       </div>
     </div>
 
     <section class="catalogues" aria-label="Catalogues">
-      <div class="wrap">
-        <ul class="grid" id="grid"></ul>
-        <div class="empty" id="empty">
-          <p id="empty-msg">No catalogues match your filters.</p>
-          <button class="btn btn-secondary" type="button" id="clear" style="flex:none;display:inline-flex">Reset filters</button>
-        </div>
+      <ul class="grid" id="grid"></ul>
+      <div class="empty" id="empty">
+        <p id="empty-msg">No catalogues match your filters.</p>
+        <button class="btn btn-secondary" type="button" id="clear" style="flex:none;display:inline-flex">Reset filters</button>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <p><strong>Internal design preview.</strong> Mockup of wellforces.co.nz/pages/catalogue-download for review by Wellforces Marketing and the NZCODER build. Not the live site; the reader shows sample inside pages only.</p>
-      <p>BOKE and Archilight covers are design placeholders and their PDFs are pending upload. Vimar is locked as three series catalogues (Option B): Eikon 15.8 MB, Arké 8.3 MB, and Plana 7.0 MB, each under the Shopify Files 20 MB limit.</p>
-      <p>&copy; Wellforces Ltd.</p>
-    </div>
-  </footer>
 </div>
 
 <!-- Flipbook reader: pdf.js Option 3 mock -->
@@ -390,40 +327,31 @@ var CATEGORIES = [
 
 var CATALOGUES = [
   {id:'mw-industrial-power', brand:'Mean Well', year:'2026', title:'Mean Well Industrial Power Supply Catalogue', cat:'power', cover:'assets/mw-industrial-power.jpg', size:'PDF · 7.5 MB', pdf:'https://cdn.shopify.com/s/files/1/0755/9872/5419/files/FUL_EN_s.pdf?v=1745278981',
-   summary:'Standard enclosed, DIN rail, and industrial power supplies for commercial projects.',
+   summary:'Enclosed, DIN rail, and industrial power supplies.',
    toc:['Enclosed type power supplies','DIN rail power supplies','Open frame and U-bracket power supplies','Rack and high power systems','Battery chargers','Accessories and selection data']},
   {id:'mw-led-driver', brand:'Mean Well', year:'2025', title:'Mean Well LED Driver Catalogue', cat:'power', cover:'assets/mw-led-driver.jpg', size:'PDF · 4.9 MB', pdf:'https://cdn.shopify.com/s/files/1/0755/9872/5419/files/LED_EN_s.pdf?v=1745278981',
-   summary:'Constant voltage and constant current LED drivers with DALI-2, 0–10 V, and phase-cut dimming.',
+   summary:'Constant Voltage and Constant Current LED drivers.',
    toc:['Constant voltage LED drivers','Constant current LED drivers','DALI-2 dimmable LED drivers','0–10 V and phase-cut dimmable LED drivers','Outdoor IP67 LED drivers','Selection data and accessories']},
   {id:'mw-building-automation', brand:'Mean Well', year:'2026', title:'Mean Well Building Automation Catalogue', cat:'power', cover:'assets/mw-building-automation.jpg', size:'PDF · 1.8 MB', pdf:'https://cdn.shopify.com/s/files/1/0755/9872/5419/files/Building_Automation_Power.pdf?v=1690326924',
-   summary:'KNX bus power supplies, actuators, and gateways for commercial building control.',
+   summary:'KNX bus power supplies, actuators, and gateways.',
    toc:['KNX bus power supplies','Switch and blind actuators','Dimming actuators','Gateways and interfaces','Sensors and push buttons','Installation data']},
   {id:'mw-configurable-power', brand:'Mean Well', year:'2025', title:'Mean Well Configurable Power Catalogue', cat:'power', cover:'assets/mw-configurable-power.jpg', size:'PDF · 1.4 MB', pdf:'https://cdn.shopify.com/s/files/1/0755/9872/5419/files/Configurable_Power.pdf?v=1690326923',
-   summary:'Modular multi-output configurable power supplies for medical and industrial equipment.',
+   summary:'Modular multi-output power supplies for equipment.',
    toc:['Modular configurable systems','Output module options','Medical approved platforms','Industrial platforms','Ordering and configuration guide']},
-  {id:'lifud-ac-guide', brand:'Lifud', year:'2026', title:'Lifud LED Driver Selection Guide (AC 220–240 V)', cat:'power', cover:'assets/lifud-ac-guide-2026.png', size:'PDF · 3.2 MB', pdf:'https://cdn.shopify.com/s/files/1/0755/9872/5419/files/Lifud_Catalogue-compressed.pdf?v=1690340635',
-   summary:'Commercial indoor and architectural LED drivers engineered for New Zealand mains supply.',
-   toc:['Commercial indoor LED drivers','Architectural dimmable LED drivers','Linear and panel LED drivers','Emergency and sensor options','Wiring and installation data']},
-  {id:'boke-nz-range-2026', brand:'BOKE', year:'2026', title:'Wellforces BOKE New Zealand Range Booklet', cat:'power', cover:'assets/boke-nz-range-2026.svg', size:'PDF · < 2 MB', pdf:'',
-   summary:'Stocked New Zealand DALI-2 constant voltage and constant current LED drivers across five series.',
-   toc:['Constant voltage DALI-2 LED drivers','Constant current DALI-2 LED drivers','Slim linear LED drivers','Outdoor IP67 LED drivers','Compact downlight LED drivers','Wiring and ordering data']},
   {id:'envo-plug-and-play-2026', brand:'ENVO', year:'2026', title:'ENVO Plug and Play Lighting Brochure', cat:'lighting', cover:'assets/envo-plug-and-play-2026.jpg', size:'PDF · 4.7 MB', pdf:'https://marketing-cyber.github.io/envo-brochure-preview/ENVO_PlugPlay_Lighting_Brochure_v13.pdf',
-   summary:'Tool-free 24 V DC cabinet lighting drivers, wave and PIR sensors, splitters, and strip connectors.',
+   summary:'Tool-free 24 V DC cabinet drivers, sensors, and leads.',
    toc:['24 V DC cabinet lighting drivers','Wave and PIR sensors','Splitters and extension leads','Strip connectors','System wiring examples']},
-  {id:'archilight-magnetic-2026', brand:'Archilight', year:'2026', title:'Archilight Magnetic Track Lighting Catalogue', cat:'lighting', cover:'assets/archilight-magnetic-2026.svg', size:'PDF · 6.7 MB', pdf:'',
-   summary:'Architectural 48 V DC magnetic track profiles, linear modules, spotlights, and pendants.',
-   toc:['Magnetic track profiles','Linear modules','Spotlights','Pendants','48 V DC power and control','Installation data']},
   {id:'wf-enclosures-2025', brand:'Wellforces Enclosures', year:'2025', title:'Wellforces Enclosures Catalogue', cat:'enclosures', cover:'assets/wf-enclosures-2025.jpg', size:'PDF · 4.5 MB', pdf:'https://cdn.shopify.com/s/files/1/0755/9872/5419/files/Wellforcs_Enclosures_Web.pdf?v=1746491490',
-   summary:'Weatherproof polycarbonate, ABS, and aluminium enclosures, terminal boxes, and accessories.',
+   summary:'Polycarbonate, ABS, and aluminium enclosures.',
    toc:['Polycarbonate enclosures','ABS enclosures','Aluminium enclosures','Terminal boxes','Cable glands and accessories']},
   {id:'vimar-eikon', brand:'Vimar', year:'2026', title:'Vimar Eikon Wiring Devices Catalogue', cat:'switches', cover:'assets/vimar-eikon.jpg', size:'PDF · 15.8 MB', pdf:'https://cdn.shopify.com/s/files/1/0755/9872/5419/files/Eikon_Catalogue-compressed.pdf?v=1690339252',
-   summary:'Architectural switches, sockets, and automation controls in metal, glass, and stone finishes.',
+   summary:'Architectural switches, sockets, and automation controls.',
    toc:['Switches and controls','Socket outlets','Dimmers','Automation and connected controls','Cover plates in metal, glass, and stone','Technical data']},
   {id:'vimar-arke', brand:'Vimar', year:'2026', title:'Vimar Arké Wiring Devices Catalogue', cat:'switches', cover:'assets/vimar-arke.jpg', size:'PDF · 8.3 MB', pdf:'https://cdn.shopify.com/s/files/1/0755/9872/5419/files/Arke_Catalogue-compressed.pdf?v=1690339251',
-   summary:'Contemporary residential and commercial switches, dimmers, and connected control modules.',
+   summary:'Contemporary residential and commercial switches and dimmers.',
    toc:['Switches and dimmers','Socket outlets','Connected control modules','Cover plates and finishes','Technical data']},
   {id:'vimar-plana', brand:'Vimar', year:'2026', title:'Vimar Plana Wiring Devices Catalogue', cat:'switches', cover:'assets/vimar-plana.jpg', size:'PDF · 7.0 MB', pdf:'https://cdn.shopify.com/s/files/1/0755/9872/5419/files/Plana_Catalogue-compressed.pdf?v=1690339251',
-   summary:'Minimalist flush-mounted switches and sockets for residential and hospitality interiors.',
+   summary:'Minimalist flush-mounted switches and sockets.',
    toc:['Flush-mounted switches','Socket outlets','Hospitality controls','Cover plates and finishes','Technical data']}
 ];
 
@@ -435,8 +363,8 @@ var CAT_CONTENT = {
     rows:[
       ['Enclosed','15–1000 W','12–48 V','AC 100–240 V','None','IP20'],
       ['DIN rail','10–960 W','12–48 V','AC 100–240 V','None','IP20'],
-      ['CV LED driver','20–600 W','12 / 24 / 48 V','AC 100–305 V','DALI-2, 0–10 V','IP67'],
-      ['CC LED driver','8–320 W','350–2100 mA','AC 100–277 V','DALI-2, phase-cut','IP20 / IP67'],
+      ['Constant Voltage LED driver','20–600 W','12 / 24 / 48 V','AC 100–305 V','DALI-2, 0–10 V','IP67'],
+      ['Constant Current LED driver','8–320 W','350–2100 mA','AC 100–277 V','DALI-2, phase-cut','IP20 / IP67'],
       ['Bus supply','20–80 W','30 V bus','AC 90–264 V','None','IP20']
     ],
     notes:['Allow 20–25 % headroom on rated output for continuous loads.','Check derating against ambient temperature in enclosed ceilings.','Match dimming protocol to the control system before ordering.'],
@@ -505,15 +433,15 @@ grid.innerHTML = CATALOGUES.map(function(c){
     : '<a class="btn btn-secondary" data-download data-pdf-status="live" href="'+esc(c.pdf)+'" target="_blank" rel="noopener">Download PDF</a>';
   return '<li data-catalogue="'+c.id+'" data-category="'+c.cat+'" data-brand="'+esc(c.brand)+'" data-year="'+c.year+'" data-title="'+esc(c.title)+'" data-cover="'+esc(c.cover)+'" data-file-size="'+esc(c.size)+'" data-pdf-url="'+esc(c.pdf)+'" data-pdf-status="'+(pending?'pending':'live')+'">'
     + '<article class="card">'
-    +   '<button type="button" class="cover-stage" data-flipbook-open aria-label="Read '+esc(c.title)+' online">'
-    +     '<span class="book"><img src="'+esc(c.cover)+'" alt="" decoding="async"></span>'
+    +   '<button type="button" class="cover-stage" data-flipbook-open aria-label="View '+esc(c.title)+' online">'
+    +     '<span class="book"><img src="'+esc(c.cover)+'" alt="" width="420" height="594" decoding="async"></span>'
     +   '</button>'
     +   '<div class="card-body">'
-    +     '<div class="meta"><span class="brand">'+esc(c.brand)+' <span class="year">· '+c.year+'</span></span><span class="size">'+esc(c.size)+'</span></div>'
+    +     '<div class="meta"><span class="brand">'+esc(c.brand)+' · '+c.year+'</span><span class="size">'+esc(c.size)+'</span></div>'
     +     '<h3 class="title">'+esc(c.title)+'</h3>'
     +     '<p class="summary">'+esc(c.summary)+'</p>'
     +     '<div class="actions">'
-    +       '<button type="button" class="btn btn-primary" data-flipbook-open>Read Online</button>'
+    +       '<button type="button" class="btn btn-primary" data-flipbook-open>View Online</button>'
     +       dl
     +       (pending ? '<span class="inline-toast" id="t-'+c.id+'" role="status"></span>' : '')
     +     '</div>'
@@ -525,7 +453,7 @@ var items = Array.prototype.slice.call(grid.children);
 var countEl = $('#count'), emptyEl = $('#empty'), searchEl = $('#search'), brandEl = $('#brand-filter');
 
 function baseCols(){
-  if (matchMedia('(min-width:1280px)').matches) return 4;
+  if (matchMedia('(min-width:1200px)').matches) return 4;
   if (matchMedia('(min-width:900px)').matches) return 3;
   if (matchMedia('(min-width:560px)').matches) return 2;
   return 1;
@@ -584,7 +512,7 @@ $('#clear').addEventListener('click', function(){
   applyFilter();
   searchEl.focus();
 });
-['(min-width:560px)','(min-width:900px)','(min-width:1280px)'].forEach(function(m){
+['(min-width:560px)','(min-width:900px)','(min-width:1200px)'].forEach(function(m){
   var mq = matchMedia(m), fn = function(){ applyFilter(); };
   if (mq.addEventListener) mq.addEventListener('change', fn); else mq.addListener(fn);
 });
