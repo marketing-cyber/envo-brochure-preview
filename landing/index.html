@@ -7,24 +7,7 @@
 <title>ENVO SNS Series · ENVO Plug and Play Lighting | Wellforces Solutions</title>
 <meta name="description" content="ENVO Plug and Play Lighting for cabinets, wardrobes and joinery. Clip. Plug. Light. 24 V DC drivers, plug-in sensors and solderless strip connectors.">
 <style>
-html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:#14191F;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
-.wf-top{background:#fff;border-bottom:1px solid #E4E4E0}
-.wf-top__in{max-width:1200px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
-.wf-top__logo img{display:block;width:150px;height:auto}
-.wf-crumb{flex:1 1 auto;font-size:14px;color:#5A626A;min-width:0}
-.wf-crumb a{color:#5A626A;text-decoration:none}
-.wf-crumb a:hover{color:#4F80B2}
-.wf-crumb span{margin:0 8px;color:#B8BBB5}
-.wf-crumb strong{color:#14191F;font-weight:500}
-.wf-top__back{font-size:14px;font-weight:600;color:#0E2944;text-decoration:none;white-space:nowrap}
-.wf-top__back:hover{color:#4F80B2}
-.wf-foot{border-top:1px solid #E4E4E0;font-size:14px;color:#5A626A}
-.wf-foot__in{max-width:1200px;margin:0 auto;padding:32px 20px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
-.wf-foot img{display:block;width:130px;height:auto}
-.wf-foot a{color:#0E2944;text-decoration:none}
-.wf-foot a:hover{color:#4F80B2}
-@media (max-width:640px){.wf-crumb{order:3;flex-basis:100%}.wf-top__in{gap:8px 16px}.wf-top__back{margin-left:auto}}
+html,body{margin:0;padding:0;background:#fff}
 
 .sns-lp{--ink:#14191F;--slate:#5A626A;--line:#E4E4E0;--stone:#F6F5F2;--navy:#0E2944;--accent:#4F80B2;
   color:var(--ink);background:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;
@@ -66,10 +49,7 @@ body{margin:0;background:#fff;color:#14191F;font-family:-apple-system,BlinkMacSy
 .sns-lp .sns-hero__img{position:absolute;inset:0;width:100%;height:100% !important;max-width:none !important;object-fit:cover;object-position:center 55%}
 .sns-lp .sns-hero__scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(12,17,23,.82) 0%,rgba(12,17,23,.35) 45%,rgba(12,17,23,0) 75%),linear-gradient(to right,rgba(12,17,23,.55) 0%,rgba(12,17,23,0) 60%)}
 .sns-lp .sns-hero__text{position:relative;width:100%;max-width:1200px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(20px,4vw,40px)}
-.sns-lp .sns-lockup{display:flex;align-items:center;gap:16px;margin-bottom:28px}
-.sns-lp .sns-lockup img:first-child{width:110px;height:auto}
-.sns-lp .sns-lockup img:last-child{width:112px;height:auto}
-.sns-lp .sns-lockup__rule{width:1px;height:24px;background:rgba(255,255,255,.4)}
+.sns-lp .sns-hero__logo{width:136px;height:auto;margin-bottom:28px}
 .sns-lp .sns-hero__title{font-size:clamp(44px,7vw,92px);line-height:1;letter-spacing:-.03em;color:#fff;font-weight:600}
 .sns-lp .sns-hero__sub{font-size:clamp(17px,1.6vw,20px);color:rgba(255,255,255,.86);margin-top:16px;max-width:520px}
 .sns-lp .sns-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
@@ -88,8 +68,7 @@ body{margin:0;background:#fff;color:#14191F;font-family:-apple-system,BlinkMacSy
 .sns-lp .sns-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}
 .sns-lp .sns-video figcaption,.sns-lp .sns-frame figcaption{margin-top:14px}
 .sns-lp .sns-video__player{width:100%;aspect-ratio:16/9;background:var(--ink);border-radius:2px}
-.sns-lp .sns-frame img{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:2px}
-.sns-lp .sns-grid2+.sns-gallery{margin-top:clamp(32px,4vw,48px)}
+.sns-lp .sns-frame img{width:100%;height:auto;border:1px solid var(--line);border-radius:2px}
 
 /* gallery */
 .sns-lp .sns-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}
@@ -106,9 +85,8 @@ body{margin:0;background:#fff;color:#14191F;font-family:-apple-system,BlinkMacSy
 .sns-lp .sns-cards--3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sns-lp .sns-cards--4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .sns-lp .sns-card{display:flex;flex-direction:column;min-width:0}
-.sns-lp .sns-card__media{display:block;aspect-ratio:1/1;background:#fff;border:1px solid var(--line);border-radius:2px;padding:16px;margin-bottom:14px}
-.sns-lp .sns-card__media img{width:100%;height:100%;object-fit:contain}
-.sns-lp .sns-card__media--diagram{background:var(--stone);padding:8px}
+.sns-lp .sns-card__media{display:block;aspect-ratio:3/2;background:#fff;border:1px solid var(--line);border-radius:2px;padding:12px;margin-bottom:14px}
+.sns-lp .sns-card__media img{width:100%;height:100%;object-fit:contain;background:#fff}
 .sns-lp .sns-card__media:hover{border-color:#C9CCC6}
 .sns-lp .sns-card__sku{font-size:13px;color:var(--slate);letter-spacing:.02em}
 .sns-lp .sns-card__name{font-size:17px;line-height:1.3;margin-top:2px}
@@ -151,14 +129,6 @@ body{margin:0;background:#fff;color:#14191F;font-family:-apple-system,BlinkMacSy
 </style>
 </head>
 <body>
-<header class="wf-top">
-  <div class="wf-top__in">
-    <a class="wf-top__logo" href="https://wellforces.co.nz/"><img src="assets/wf-logo-full.svg" alt="Wellforces" width="150" height="30"></a>
-    <nav class="wf-crumb" aria-label="Breadcrumb"><a href="https://wellforces.co.nz/">Home</a><span>/</span><a href="https://wellforces.co.nz/blogs/solutions">Solutions</a><span>/</span><strong>ENVO Plug and Play</strong></nav>
-    <a class="wf-top__back" href="https://wellforces.co.nz/blogs/solutions">← All Solutions</a>
-  </div>
-</header>
-<main>
 
 <div class="sns-lp">
 
@@ -167,11 +137,7 @@ body{margin:0;background:#fff;color:#14191F;font-family:-apple-system,BlinkMacSy
     <img class="sns-hero__img" src="assets/hero-kitchen.jpg" alt="Kitchen joinery with warm ENVO LED strip light under the wall cabinets" width="1008" height="1414">
     <div class="sns-hero__scrim" aria-hidden="true"></div>
     <div class="sns-hero__text">
-      <div class="sns-lockup">
-        <img src="assets/envo-logo-white-green.svg" alt="ENVO" width="160" height="30">
-        <span class="sns-lockup__rule" aria-hidden="true"></span>
-        <img src="assets/wf-logo-white.svg" alt="Wellforces" width="130" height="26">
-      </div>
+      <img class="sns-hero__logo" src="assets/envo-logo-white-green.svg" alt="ENVO" width="136" height="25">
       <h1 class="sns-hero__title">Clip. Plug. Light.</h1>
       <p class="sns-hero__sub">ENVO Plug and Play Lighting for cabinets, wardrobes and joinery.</p>
       <div class="sns-ctas">
@@ -220,25 +186,25 @@ body{margin:0;background:#fff;color:#14191F;font-family:-apple-system,BlinkMacSy
     <h2 class="sns-h2">How it connects.</h2>
     <div class="sns-grid3">
       <figure class="sns-frame">
-        <img src="assets/frame-step1-clip.jpg" alt="Solderless 10 mm connector clip pressed onto the end of an LED strip" width="1600" height="900" loading="lazy">
+        <img src="assets/diagram-step1-clip.jpg" alt="Solderless 10 mm connector clip pressed onto the end of an LED strip" width="1600" height="540" loading="lazy">
         <figcaption><h3 class="sns-h3">Clip</h3><p class="sns-cap">Clip the 8 mm or 10 mm connector onto the strip. No soldering.</p></figcaption>
       </figure>
       <figure class="sns-frame">
-        <img src="assets/frame-step2-plug.jpg" alt="Strip connector cable plugged into the 24 V output of the ENVO SNS driver" width="1600" height="900" loading="lazy">
+        <img src="assets/diagram-step2-plug.jpg" alt="Strip connector cable plugged into the 24 V output of the ENVO SNS driver" width="1600" height="540" loading="lazy">
         <figcaption><h3 class="sns-h3">Plug</h3><p class="sns-cap">Plug the strip into the 24 V DC output, the sensor into the control port.</p></figcaption>
       </figure>
       <figure class="sns-frame">
-        <img src="assets/frame-step3-system.jpg" alt="Complete system: CA-002 power cord, EV-SNS-100-24 driver, EV-S-IR sensor and lit LED strip" width="1600" height="900" loading="lazy">
+        <img src="assets/diagram-step3-system.jpg" alt="Complete system: CA-002 power cord, EV-SNS-100-24 driver, EV-S-IR sensor and lit LED strip" width="1600" height="570" loading="lazy">
         <figcaption><h3 class="sns-h3">Light</h3><p class="sns-cap">Plug in the CA-002 power cord and switch on.</p></figcaption>
       </figure>
     </div>
     <div class="sns-grid2 sns-grid2--gap">
       <figure class="sns-frame">
-        <img src="assets/frame-diagram-db3a.jpg" alt="Diagram: one driver output split into six runs with the ENVO EV-S-DB3A distribution box" width="1600" height="900" loading="lazy">
+        <img src="assets/diagram-db3a.jpg" alt="Diagram: one driver output split into six runs with the ENVO EV-S-DB3A distribution box" width="1600" height="550" loading="lazy">
         <figcaption><h3 class="sns-h3">Split one output into six runs · <a href="https://wellforces.co.nz/products/envo-distribution-box-for-sns-series-6-output-3a-max">EV-S-DB3A</a></h3><p class="sns-cap">Up to six strips from one output, 3 A max (72 W) at 24 V DC.</p></figcaption>
       </figure>
       <figure class="sns-frame">
-        <img src="assets/frame-diagram-sc3a.jpg" alt="Diagram: each cupboard switched separately with ENVO EV-S-SC3A modules" width="1600" height="900" loading="lazy">
+        <img src="assets/diagram-sc3a.jpg" alt="Diagram: each cupboard switched separately with ENVO EV-S-SC3A modules" width="1600" height="560" loading="lazy">
         <figcaption><h3 class="sns-h3">Switch each cupboard separately · <a href="https://wellforces.co.nz/pages/contact">EV-S-SC3A</a></h3><p class="sns-cap">One sensor per strip, all running from one driver.</p></figcaption>
       </figure>
     </div>
@@ -247,16 +213,6 @@ body{margin:0;background:#fff;color:#14191F;font-family:-apple-system,BlinkMacSy
   <!-- SENSORS + GALLERY -->
   <section class="sns-band" id="spaces">
     <h2 class="sns-h2">Where it goes.</h2>
-    <div class="sns-grid2">
-      <figure class="sns-frame">
-        <img src="assets/frame-wave-sensor.jpg" alt="Hand waved 4–6 cm below the ENVO EV-S-IR sensor under a kitchen cabinet" width="1600" height="900" loading="lazy">
-        <figcaption><h3 class="sns-h3">Hand-Wave Sensor · <a href="https://wellforces.co.nz/products/envo-ev-s-ir-ir-sensor-handwave-mode">EV-S-IR</a></h3><p class="sns-cap">Wave 4–6 cm below the sensor to switch.</p></figcaption>
-      </figure>
-      <figure class="sns-frame">
-        <img src="assets/frame-pir-motion.jpg" alt="ENVO EV-S-PIR motion sensor lighting joinery as a person walks past" width="1600" height="900" loading="lazy">
-        <figcaption><h3 class="sns-h3">PIR Motion Sensor · <a href="https://wellforces.co.nz/products/envo-ev-s-pir-pir-sensor-motion-detection">EV-S-PIR</a></h3><p class="sns-cap">Lights as you pass, up to 5 m across 105°.</p></figcaption>
-      </figure>
-    </div>
     <div class="sns-gallery">
       <figure class="sns-room">
         <img src="assets/scene-kitchen.jpg" alt="Warm LED strip light under kitchen wall cabinets lighting a stone worktop" width="1123" height="1397" loading="lazy">
@@ -294,21 +250,21 @@ body{margin:0;background:#fff;color:#14191F;font-family:-apple-system,BlinkMacSy
       <h3 class="sns-group__title">Drivers <span class="sns-dim">3</span></h3>
       <div class="sns-cards sns-cards--3">
         <article class="sns-card">
-          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-sns-36-24-led-driver-36w-24v-low-profile-with-built-in-junction-box"><img src="https://cdn.shopify.com/s/files/1/0755/9872/5419/files/EV-SNS-36-24_main.jpg?v=1794796345" alt="ENVO EV-SNS-36-24 LED Driver 36 W, 24 V" width="2000" height="2000" loading="lazy"></a>
+          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-sns-36-24-led-driver-36w-24v-low-profile-with-built-in-junction-box"><img src="assets/products/EV-SNS-36-24.jpg" alt="ENVO EV-SNS-36-24 LED Driver 36 W, 24 V" width="900" height="600" loading="lazy"></a>
           <p class="sns-card__sku">EV-SNS-36-24</p>
           <h4 class="sns-card__name">LED Driver 36 W, 24 V</h4>
           <p class="sns-card__spec">36 W · 24 V DC · 1.5 A · 153.6 × 60 × 15.8 mm · IP20 · 5-year warranty</p>
           <a class="sns-more" href="https://wellforces.co.nz/products/envo-ev-sns-36-24-led-driver-36w-24v-low-profile-with-built-in-junction-box">View product <span aria-hidden="true">→</span></a>
         </article>
         <article class="sns-card">
-          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-sns-60-24-led-driver-60w-24v-low-profile-with-built-in-junction-box"><img src="https://cdn.shopify.com/s/files/1/0755/9872/5419/files/EV-SNS-60-24_main.jpg?v=1794796348" alt="ENVO EV-SNS-60-24 LED Driver 60 W, 24 V" width="2000" height="2000" loading="lazy"></a>
+          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-sns-60-24-led-driver-60w-24v-low-profile-with-built-in-junction-box"><img src="assets/products/EV-SNS-60-24.jpg" alt="ENVO EV-SNS-60-24 LED Driver 60 W, 24 V" width="900" height="600" loading="lazy"></a>
           <p class="sns-card__sku">EV-SNS-60-24</p>
           <h4 class="sns-card__name">LED Driver 60 W, 24 V</h4>
           <p class="sns-card__spec">60 W · 24 V DC · 2.5 A · 176 × 60 × 15.8 mm · IP20 · 5-year warranty</p>
           <a class="sns-more" href="https://wellforces.co.nz/products/envo-ev-sns-60-24-led-driver-60w-24v-low-profile-with-built-in-junction-box">View product <span aria-hidden="true">→</span></a>
         </article>
         <article class="sns-card">
-          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-sns-100-24-led-driver-100w-24v-low-profile-with-built-in-junction-box"><img src="https://cdn.shopify.com/s/files/1/0755/9872/5419/files/EV-SNS-100-24_main.jpg?v=1794796352" alt="ENVO EV-SNS-100-24 LED Driver 100 W, 24 V" width="2000" height="2000" loading="lazy"></a>
+          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-sns-100-24-led-driver-100w-24v-low-profile-with-built-in-junction-box"><img src="assets/products/EV-SNS-100-24.jpg" alt="ENVO EV-SNS-100-24 LED Driver 100 W, 24 V" width="900" height="600" loading="lazy"></a>
           <p class="sns-card__sku">EV-SNS-100-24</p>
           <h4 class="sns-card__name">LED Driver 100 W, 24 V</h4>
           <p class="sns-card__spec">100 W · 24 V DC · 4.16 A · 176 × 60 × 15.8 mm · IP20 · 5-year warranty</p>
@@ -321,28 +277,28 @@ body{margin:0;background:#fff;color:#14191F;font-family:-apple-system,BlinkMacSy
       <h3 class="sns-group__title">Sensors <span class="sns-dim">4</span></h3>
       <div class="sns-cards sns-cards--4">
         <article class="sns-card">
-          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-s-ir-ir-sensor-handwave-mode"><img src="https://cdn.shopify.com/s/files/1/0755/9872/5419/files/EV-S-IR_01.jpg?v=1794796355" alt="ENVO EV-S-IR Infrared Hand-Wave Sensor" width="2000" height="2000" loading="lazy"></a>
+          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-s-ir-ir-sensor-handwave-mode"><img src="assets/products/EV-S-IR.jpg" alt="ENVO EV-S-IR Infrared Hand-Wave Sensor" width="900" height="600" loading="lazy"></a>
           <p class="sns-card__sku">EV-S-IR</p>
           <h4 class="sns-card__name">Infrared Hand-Wave Sensor</h4>
           <p class="sns-card__spec">Hand-wave at 4–6 cm or door modes · Ø12.2 mm hole · IP20 · 5-year warranty</p>
           <a class="sns-more" href="https://wellforces.co.nz/products/envo-ev-s-ir-ir-sensor-handwave-mode">View product <span aria-hidden="true">→</span></a>
         </article>
         <article class="sns-card">
-          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-s-dd-double-door-sensor"><img src="https://cdn.shopify.com/s/files/1/0755/9872/5419/files/EV-S-DD_main.jpg?v=1794796361" alt="ENVO EV-S-DD Double Door Sensor" width="2000" height="2000" loading="lazy"></a>
+          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-s-dd-double-door-sensor"><img src="assets/products/EV-S-DD.jpg" alt="ENVO EV-S-DD Double Door Sensor" width="900" height="600" loading="lazy"></a>
           <p class="sns-card__sku">EV-S-DD</p>
           <h4 class="sns-card__name">Double Door Sensor</h4>
           <p class="sns-card__spec">Two doors, one sensor · 4–6 cm · Ø12.2 mm hole · IP20 · 5-year warranty</p>
           <a class="sns-more" href="https://wellforces.co.nz/products/envo-ev-s-dd-double-door-sensor">View product <span aria-hidden="true">→</span></a>
         </article>
         <article class="sns-card">
-          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-s-tc-touch-sensor-for-tactile-on-off-and-dimming-control"><img src="https://cdn.shopify.com/s/files/1/0755/9872/5419/files/EV-S-TC_01.jpg?v=1794796365" alt="ENVO EV-S-TC Touch Dimmer Sensor" width="2000" height="2000" loading="lazy"></a>
+          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-s-tc-touch-sensor-for-tactile-on-off-and-dimming-control"><img src="assets/products/EV-S-TC.jpg" alt="ENVO EV-S-TC Touch Dimmer Sensor" width="900" height="600" loading="lazy"></a>
           <p class="sns-card__sku">EV-S-TC</p>
           <h4 class="sns-card__name">Touch Dimmer Sensor</h4>
           <p class="sns-card__spec">Touch on/off · hold to dim 5–100% · Ø12.2 mm hole · IP20 · 5-year warranty</p>
           <a class="sns-more" href="https://wellforces.co.nz/products/envo-ev-s-tc-touch-sensor-for-tactile-on-off-and-dimming-control">View product <span aria-hidden="true">→</span></a>
         </article>
         <article class="sns-card">
-          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-s-pir-pir-sensor-motion-detection"><img src="https://cdn.shopify.com/s/files/1/0755/9872/5419/files/EV-S-PIR_01.jpg?v=1794796358" alt="ENVO EV-S-PIR PIR Motion Sensor" width="2000" height="2000" loading="lazy"></a>
+          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-s-pir-pir-sensor-motion-detection"><img src="assets/products/EV-S-PIR.jpg" alt="ENVO EV-S-PIR PIR Motion Sensor" width="900" height="600" loading="lazy"></a>
           <p class="sns-card__sku">EV-S-PIR</p>
           <h4 class="sns-card__name">PIR Motion Sensor</h4>
           <p class="sns-card__spec">Motion up to 5 m · 105° · 30 s hold · IP20 · 5-year warranty</p>
@@ -355,21 +311,21 @@ body{margin:0;background:#fff;color:#14191F;font-family:-apple-system,BlinkMacSy
       <h3 class="sns-group__title">Distribution &amp; Extension <span class="sns-dim">3</span></h3>
       <div class="sns-cards sns-cards--3">
         <article class="sns-card">
-          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-distribution-box-for-sns-series-6-output-3a-max"><img src="https://cdn.shopify.com/s/files/1/0755/9872/5419/files/EV-S-DB3A_main.jpg?v=1794796377" alt="ENVO EV-S-DB3A Distribution Box, 6 Outlets" width="2000" height="2000" loading="lazy"></a>
+          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-distribution-box-for-sns-series-6-output-3a-max"><img src="assets/products/EV-S-DB3A.jpg" alt="ENVO EV-S-DB3A Distribution Box, 6 Outlets" width="900" height="600" loading="lazy"></a>
           <p class="sns-card__sku">EV-S-DB3A</p>
           <h4 class="sns-card__name">Distribution Box, 6 Outlets</h4>
           <p class="sns-card__spec">6 outlets · 24 V DC · 3 A max · 55.7 × 35 × 9 mm · IP20 · 5-year warranty</p>
           <a class="sns-more" href="https://wellforces.co.nz/products/envo-distribution-box-for-sns-series-6-output-3a-max">View product <span aria-hidden="true">→</span></a>
         </article>
         <article class="sns-card">
-          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-output-extension-cable-for-sns-series-2m"><img src="https://cdn.shopify.com/s/files/1/0755/9872/5419/files/EV-S-EXC2000_main.jpg?v=1794796380" alt="ENVO EV-S-EXC2000 Output Extension Cable, 2 m" width="2000" height="2000" loading="lazy"></a>
+          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-output-extension-cable-for-sns-series-2m"><img src="assets/products/EV-S-EXC2000.jpg" alt="ENVO EV-S-EXC2000 Output Extension Cable, 2 m" width="900" height="600" loading="lazy"></a>
           <p class="sns-card__sku">EV-S-EXC2000</p>
           <h4 class="sns-card__name">Output Extension Cable, 2 m</h4>
           <p class="sns-card__spec">2 m · L813 plug to L815 socket · 24 V DC · 5 A · IP20 · 5-year warranty</p>
           <a class="sns-more" href="https://wellforces.co.nz/products/envo-output-extension-cable-for-sns-series-2m">View product <span aria-hidden="true">→</span></a>
         </article>
         <article class="sns-card">
-          <a class="sns-card__media sns-card__media--diagram" href="https://wellforces.co.nz/pages/contact"><img src="assets/frame-diagram-sc3a.jpg" alt="Diagram: ENVO EV-S-SC3A modules giving each cupboard its own sensor" width="1600" height="900" loading="lazy"></a>
+          <a class="sns-card__media" href="https://wellforces.co.nz/pages/contact"><img src="assets/products/EV-S-SC3A.jpg" alt="ENVO EV-S-SC3A Sensor Control Module" width="900" height="600" loading="lazy"></a>
           <p class="sns-card__sku">EV-S-SC3A</p>
           <h4 class="sns-card__name">Sensor Control Module</h4>
           <p class="sns-card__spec">Individual zones · 12 V or 24 V DC · 3 A max · 28 × 14.2 × 7 mm · IP20 · 5-year warranty</p>
@@ -382,42 +338,42 @@ body{margin:0;background:#fff;color:#14191F;font-family:-apple-system,BlinkMacSy
       <h3 class="sns-group__title">Solderless Strip Connectors <span class="sns-dim">6</span></h3>
       <div class="sns-cards sns-cards--3">
         <article class="sns-card">
-          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-s-8mmsc500-8mm-strip-to-l813-driver-connector-500mm-cable-20awg"><img src="https://cdn.shopify.com/s/files/1/0755/9872/5419/files/EV-S-8MMSC500_main.jpg?v=1794796371" alt="ENVO EV-S-8MMSC500 8 mm Strip Connector, 500 mm" width="2000" height="2000" loading="lazy"></a>
+          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-s-8mmsc500-8mm-strip-to-l813-driver-connector-500mm-cable-20awg"><img src="assets/products/EV-S-8MMSC500.jpg" alt="ENVO EV-S-8MMSC500 8 mm Strip Connector, 500 mm" width="900" height="600" loading="lazy"></a>
           <p class="sns-card__sku">EV-S-8MMSC500</p>
           <h4 class="sns-card__name">8 mm Strip Connector, 500 mm</h4>
           <p class="sns-card__spec">8 mm strip · 500 mm cable · 20AWG · L813 plug · 24 V DC · 5 A · IP20</p>
           <a class="sns-more" href="https://wellforces.co.nz/products/envo-ev-s-8mmsc500-8mm-strip-to-l813-driver-connector-500mm-cable-20awg">View product <span aria-hidden="true">→</span></a>
         </article>
         <article class="sns-card">
-          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-s-8mmsc1000-8mm-strip-to-l813-driver-connector-1000mm-cable-20awg"><img src="https://cdn.shopify.com/s/files/1/0755/9872/5419/files/e7a31e8f64362f60f4bfd77fd6181cb47cb4031f_EV_S_8MMSC1000_main.jpg?v=1794796151" alt="ENVO EV-S-8MMSC1000 8 mm Strip Connector, 1000 mm" width="2000" height="2000" loading="lazy"></a>
+          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-s-8mmsc1000-8mm-strip-to-l813-driver-connector-1000mm-cable-20awg"><img src="assets/products/EV-S-8MMSC1000.jpg" alt="ENVO EV-S-8MMSC1000 8 mm Strip Connector, 1000 mm" width="900" height="600" loading="lazy"></a>
           <p class="sns-card__sku">EV-S-8MMSC1000</p>
           <h4 class="sns-card__name">8 mm Strip Connector, 1000 mm</h4>
           <p class="sns-card__spec">8 mm strip · 1000 mm cable · 20AWG · L813 plug · 24 V DC · 5 A · IP20</p>
           <a class="sns-more" href="https://wellforces.co.nz/products/envo-ev-s-8mmsc1000-8mm-strip-to-l813-driver-connector-1000mm-cable-20awg">View product <span aria-hidden="true">→</span></a>
         </article>
         <article class="sns-card">
-          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-s-8mmsc2000-8mm-strip-to-l813-driver-connector-2000mm-cable-20awg"><img src="https://cdn.shopify.com/s/files/1/0755/9872/5419/files/7e27ce6fe9c63228f2cb0c6cef8457050ab399d9_EV_S_8MMSC2000_main.jpg?v=1794796152" alt="ENVO EV-S-8MMSC2000 8 mm Strip Connector, 2000 mm" width="2000" height="2000" loading="lazy"></a>
+          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-s-8mmsc2000-8mm-strip-to-l813-driver-connector-2000mm-cable-20awg"><img src="assets/products/EV-S-8MMSC2000.jpg" alt="ENVO EV-S-8MMSC2000 8 mm Strip Connector, 2000 mm" width="900" height="600" loading="lazy"></a>
           <p class="sns-card__sku">EV-S-8MMSC2000</p>
           <h4 class="sns-card__name">8 mm Strip Connector, 2000 mm</h4>
           <p class="sns-card__spec">8 mm strip · 2000 mm cable · 20AWG · L813 plug · 24 V DC · 5 A · IP20</p>
           <a class="sns-more" href="https://wellforces.co.nz/products/envo-ev-s-8mmsc2000-8mm-strip-to-l813-driver-connector-2000mm-cable-20awg">View product <span aria-hidden="true">→</span></a>
         </article>
         <article class="sns-card">
-          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-s-10mmsc500-10mm-strip-to-l813-driver-connector-500mm-cable-20awg"><img src="https://cdn.shopify.com/s/files/1/0755/9872/5419/files/EV-S-10MMSC500_main.jpg?v=1794796374" alt="ENVO EV-S-10MMSC500 10 mm Strip Connector, 500 mm" width="2000" height="2000" loading="lazy"></a>
+          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-s-10mmsc500-10mm-strip-to-l813-driver-connector-500mm-cable-20awg"><img src="assets/products/EV-S-10MMSC500.jpg" alt="ENVO EV-S-10MMSC500 10 mm Strip Connector, 500 mm" width="900" height="600" loading="lazy"></a>
           <p class="sns-card__sku">EV-S-10MMSC500</p>
           <h4 class="sns-card__name">10 mm Strip Connector, 500 mm</h4>
           <p class="sns-card__spec">10 mm strip · 500 mm cable · 20AWG · L813 plug · 24 V DC · 5 A · IP20</p>
           <a class="sns-more" href="https://wellforces.co.nz/products/envo-ev-s-10mmsc500-10mm-strip-to-l813-driver-connector-500mm-cable-20awg">View product <span aria-hidden="true">→</span></a>
         </article>
         <article class="sns-card">
-          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-s-10mmsc1000-10mm-strip-to-l813-driver-connector-1000mm-cable-20awg"><img src="https://cdn.shopify.com/s/files/1/0755/9872/5419/files/67aaa25debba7d44b6a75b18a5e7833655902c0a_EV_S_10MMSC1000_main.jpg?v=1794798640" alt="ENVO EV-S-10MMSC1000 10 mm Strip Connector, 1000 mm" width="2000" height="2000" loading="lazy"></a>
+          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-s-10mmsc1000-10mm-strip-to-l813-driver-connector-1000mm-cable-20awg"><img src="assets/products/EV-S-10MMSC1000.jpg" alt="ENVO EV-S-10MMSC1000 10 mm Strip Connector, 1000 mm" width="900" height="600" loading="lazy"></a>
           <p class="sns-card__sku">EV-S-10MMSC1000</p>
           <h4 class="sns-card__name">10 mm Strip Connector, 1000 mm</h4>
           <p class="sns-card__spec">10 mm strip · 1000 mm cable · 20AWG · L813 plug · 24 V DC · 5 A · IP20</p>
           <a class="sns-more" href="https://wellforces.co.nz/products/envo-ev-s-10mmsc1000-10mm-strip-to-l813-driver-connector-1000mm-cable-20awg">View product <span aria-hidden="true">→</span></a>
         </article>
         <article class="sns-card">
-          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-s-10mmsc2000-10mm-strip-to-l813-driver-connector-2000mm-cable-20awg"><img src="https://cdn.shopify.com/s/files/1/0755/9872/5419/files/9b9f30cb74cd497b2ad201ef1a9e9bbcba33d98e_EV_S_10MMSC2000_main.jpg?v=1794796148" alt="ENVO EV-S-10MMSC2000 10 mm Strip Connector, 2000 mm" width="2000" height="2000" loading="lazy"></a>
+          <a class="sns-card__media" href="https://wellforces.co.nz/products/envo-ev-s-10mmsc2000-10mm-strip-to-l813-driver-connector-2000mm-cable-20awg"><img src="assets/products/EV-S-10MMSC2000.jpg" alt="ENVO EV-S-10MMSC2000 10 mm Strip Connector, 2000 mm" width="900" height="600" loading="lazy"></a>
           <p class="sns-card__sku">EV-S-10MMSC2000</p>
           <h4 class="sns-card__name">10 mm Strip Connector, 2000 mm</h4>
           <p class="sns-card__spec">10 mm strip · 2000 mm cable · 20AWG · L813 plug · 24 V DC · 5 A · IP20</p>
@@ -442,13 +398,5 @@ body{margin:0;background:#fff;color:#14191F;font-family:-apple-system,BlinkMacSy
 
 </div>
 
-</main>
-<footer class="wf-foot">
-  <div class="wf-foot__in">
-    <img src="assets/wf-logo-full.svg" alt="Wellforces" width="130" height="26">
-    <span><a href="mailto:contact@wellforces.co.nz">contact@wellforces.co.nz</a> · <a href="tel:0800888786">0800 88 87 86</a> · <a href="https://wellforces.co.nz/pages/contact">Contact Wellforces</a></span>
-    <span>© 2026 Wellforces Ltd. Specifications may change without notice.</span>
-  </div>
-</footer>
 </body>
 </html>
