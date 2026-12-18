@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%274%27 fill=%27%230E2944%27/%3E%3Ctext x=%2716%27 y=%2721%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-weight=%27700%27 font-size=%2713%27 fill=%27%23FFFFFF%27%3EWF%3C/text%3E%3C/svg%3E">
 <title>Product Catalogues | Wellforces Ltd. (design preview)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -482,7 +483,7 @@ grid.innerHTML = CATALOGUES.map(function(c){
   return '<li data-catalogue="'+c.id+'" data-category="'+c.cat+'" data-brand="'+esc(c.brand)+'" data-year="'+c.year+'" data-title="'+esc(c.title)+'" data-cover="'+esc(c.cover)+'" data-file-size="'+esc(c.size)+'" data-pdf-url="'+esc(c.pdf)+'" data-pdf-status="'+(pending?'pending':'live')+'">'
     + '<article class="card">'
     +   '<button type="button" class="cover-stage" data-flipbook-open aria-label="Read '+esc(c.title)+' online">'
-    +     '<span class="book"><img src="'+esc(c.cover)+'" alt="" loading="lazy" decoding="async"></span>'
+    +     '<span class="book"><img src="'+esc(c.cover)+'" alt="" decoding="async"></span>'
     +   '</button>'
     +   '<div class="card-body">'
     +     '<div class="meta"><span class="brand">'+esc(c.brand)+' <span class="year">· '+c.year+'</span></span><span class="size">'+esc(c.size)+'</span></div>'
