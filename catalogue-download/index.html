@@ -33,7 +33,7 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--font);color:var(--ink);background:var(--white);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
-button,input{font:inherit;color:inherit}
+button,input,select{font:inherit;color:inherit}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .wrap{max-width:1376px;margin:0 auto;padding:0 var(--gutter)}
@@ -57,19 +57,25 @@ a{color:inherit}
 /* Filter bar */
 .filter-bar{position:sticky;top:var(--header-h);z-index:20;background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .filter-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:56px}
-.tabs{display:flex;gap:28px;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs{display:flex;gap:22px;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:0 0 auto;height:56px;padding:0;background:none;border:0;border-bottom:2px solid transparent;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap}
 .tab:hover{color:var(--navy)}
 .tab[aria-pressed="true"]{color:var(--navy);font-weight:600;border-bottom-color:var(--blue)}
 .tab .n{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--grey);margin-left:2px}
-.tools{display:flex;align-items:center;gap:16px;flex:0 0 auto}
+.tools{display:flex;align-items:center;gap:12px;flex:0 0 auto}
 .count{font-size:13px;color:var(--muted);white-space:nowrap}
-.search{position:relative;width:232px}
+.search{position:relative;width:200px}
 .search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--grey);pointer-events:none}
 .search input{width:100%;height:36px;padding:0 10px 0 32px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--white);font-size:14px;color:var(--ink)}
 .search input::placeholder{color:var(--grey)}
 .search input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,128,178,.15)}
+.brand-select{flex:0 0 auto;height:36px;max-width:100%;margin:0;padding:0 34px 0 12px;border:1px solid var(--line);border-radius:var(--r-sm);
+  background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' fill='none' stroke='%235A6470' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center/12px 12px;
+  font:13.5px/14px var(--font);color:var(--ink);cursor:pointer;-webkit-appearance:none;-moz-appearance:none;appearance:none;text-overflow:ellipsis}
+.brand-select::-ms-expand{display:none}
+.brand-select:hover{border-color:var(--btn-line)}
+.brand-select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,128,178,.15)}
 
 /* Grid */
 .catalogues{padding:32px 0 64px}
@@ -116,14 +122,17 @@ a{color:inherit}
 .site-footer strong{color:var(--navy);font-weight:600}
 
 /* Responsive */
-/* Below 1280px the five tabs plus count and search no longer fit on one row:
-   tabs get their own (scrollable) row, count + search sit on a second row. */
-@media (max-width:1279px){
+/* Below 1360px the five tabs plus count, brand dropdown, and search no longer fit
+   on one row: tabs get their own (scrollable) row; search, brand, and count sit on
+   a second row. */
+@media (max-width:1359px){
   .filter-bar .wrap{flex-direction:column;align-items:stretch;gap:0;padding:0}
   .tabs{padding:0 var(--gutter);gap:24px}
   .tab{height:48px}
-  .tools{padding:10px var(--gutter);border-top:1px solid var(--line);justify-content:space-between}
-  .search{flex:1;width:auto;max-width:360px;order:-1}
+  .tools{padding:10px var(--gutter);border-top:1px solid var(--line);gap:12px}
+  .search{flex:1 1 auto;width:auto;min-width:0;max-width:360px;order:-2}
+  .brand-select{order:-1}
+  .count{margin-left:auto}
 }
 @media (max-width:899px){
   :root{--gutter:24px}
@@ -139,7 +148,10 @@ a{color:inherit}
   .page-head{padding:28px 0 20px}
   .page-head h1{font-size:26px}
   .page-head p{font-size:15px}
-  .search{max-width:none}
+  .tools{flex-wrap:wrap;gap:8px 10px}
+  .search{flex:1 1 100%;max-width:none}
+  .brand-select{flex:1 1 auto;min-width:0;width:auto}
+  .count{flex:0 0 auto}
   .catalogues{padding:16px 0 48px}
   .grid{gap:12px}
   .card{flex-direction:row;gap:14px;padding:12px}
@@ -280,6 +292,16 @@ a{color:inherit}
         <div class="tabs" id="tabs" role="group" aria-label="Filter catalogues by category"></div>
         <div class="tools">
           <span class="count" id="count" aria-live="polite">12 catalogues</span>
+          <select id="brand-filter" class="brand-select" aria-label="Filter catalogues by brand">
+            <option value="">All Brands</option>
+            <option value="Mean Well">Mean Well</option>
+            <option value="Lifud">Lifud</option>
+            <option value="BOKE">BOKE</option>
+            <option value="ENVO">ENVO</option>
+            <option value="Archilight">Archilight</option>
+            <option value="Wellforces Enclosures">Wellforces Enclosures</option>
+            <option value="Vimar">Vimar</option>
+          </select>
           <label class="search">
             <span class="visually-hidden">Search catalogues by brand or title</span>
             <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5"/></svg>
@@ -293,8 +315,8 @@ a{color:inherit}
       <div class="wrap">
         <ul class="grid" id="grid"></ul>
         <div class="empty" id="empty">
-          <p id="empty-msg">No catalogues match your search.</p>
-          <button class="btn btn-secondary" type="button" id="clear" style="flex:none;display:inline-flex">Clear search</button>
+          <p id="empty-msg">No catalogues match your filters.</p>
+          <button class="btn btn-secondary" type="button" id="clear" style="flex:none;display:inline-flex">Reset filters</button>
         </div>
       </div>
     </section>
@@ -303,7 +325,7 @@ a{color:inherit}
   <footer class="site-footer">
     <div class="wrap">
       <p><strong>Internal design preview.</strong> Mockup of wellforces.co.nz/pages/catalogue-download for review by Wellforces Marketing and the NZCODER build. Not the live site; the reader shows sample inside pages only.</p>
-      <p>BOKE and Archilight covers are design placeholders and their PDFs are pending upload. Vimar is shown as three series catalogues (Eikon, Arké, Plana); the Shopify section also supports a single combined Vimar card if preferred.</p>
+      <p>BOKE and Archilight covers are design placeholders and their PDFs are pending upload. Vimar is locked as three series catalogues (Option B): Eikon 15.8 MB, Arké 8.3 MB, and Plana 7.0 MB, each under the Shopify Files 20 MB limit.</p>
       <p>&copy; Wellforces Ltd.</p>
     </div>
   </footer>
@@ -378,7 +400,7 @@ var CATALOGUES = [
   {id:'mw-configurable-power', brand:'Mean Well', year:'2025', title:'Mean Well Configurable Power Catalogue', cat:'power', cover:'assets/mw-configurable-power.jpg', size:'PDF · 1.4 MB', pdf:'https://cdn.shopify.com/s/files/1/0755/9872/5419/files/Configurable_Power.pdf?v=1690326923',
    summary:'Modular multi-output configurable power supplies for medical and industrial equipment.',
    toc:['Modular configurable systems','Output module options','Medical approved platforms','Industrial platforms','Ordering and configuration guide']},
-  {id:'lifud-ac-guide', brand:'Lifud', year:'2025', title:'Lifud AC 220–240 V LED Driver Guide', cat:'power', cover:'assets/lifud-ac-guide.jpg', size:'PDF · 13.7 MB', pdf:'https://cdn.shopify.com/s/files/1/0755/9872/5419/files/Lifud_Catalogue-compressed.pdf?v=1690340635',
+  {id:'lifud-ac-guide', brand:'Lifud', year:'2026', title:'Lifud LED Driver Selection Guide (AC 220–240 V)', cat:'power', cover:'assets/lifud-ac-guide-2026.png', size:'PDF · 3.2 MB', pdf:'https://cdn.shopify.com/s/files/1/0755/9872/5419/files/Lifud_Catalogue-compressed.pdf?v=1690340635',
    summary:'Commercial indoor and architectural LED drivers engineered for New Zealand mains supply.',
    toc:['Commercial indoor LED drivers','Architectural dimmable LED drivers','Linear and panel LED drivers','Emergency and sensor options','Wiring and installation data']},
   {id:'boke-nz-range-2026', brand:'BOKE', year:'2026', title:'Wellforces BOKE New Zealand Range Booklet', cat:'power', cover:'assets/boke-nz-range-2026.svg', size:'PDF · < 2 MB', pdf:'',
@@ -393,13 +415,13 @@ var CATALOGUES = [
   {id:'wf-enclosures-2025', brand:'Wellforces Enclosures', year:'2025', title:'Wellforces Enclosures Catalogue', cat:'enclosures', cover:'assets/wf-enclosures-2025.jpg', size:'PDF · 4.5 MB', pdf:'https://cdn.shopify.com/s/files/1/0755/9872/5419/files/Wellforcs_Enclosures_Web.pdf?v=1746491490',
    summary:'Weatherproof polycarbonate, ABS, and aluminium enclosures, terminal boxes, and accessories.',
    toc:['Polycarbonate enclosures','ABS enclosures','Aluminium enclosures','Terminal boxes','Cable glands and accessories']},
-  {id:'vimar-eikon', brand:'Vimar', year:'2026', title:'Vimar Eikon Wiring Devices Catalogue', cat:'switches', cover:'assets/vimar-eikon.jpg', size:'PDF · 14.7 MB', pdf:'https://cdn.shopify.com/s/files/1/0755/9872/5419/files/Eikon_Catalogue-compressed.pdf?v=1690339252',
+  {id:'vimar-eikon', brand:'Vimar', year:'2026', title:'Vimar Eikon Wiring Devices Catalogue', cat:'switches', cover:'assets/vimar-eikon.jpg', size:'PDF · 15.8 MB', pdf:'https://cdn.shopify.com/s/files/1/0755/9872/5419/files/Eikon_Catalogue-compressed.pdf?v=1690339252',
    summary:'Architectural switches, sockets, and automation controls in metal, glass, and stone finishes.',
    toc:['Switches and controls','Socket outlets','Dimmers','Automation and connected controls','Cover plates in metal, glass, and stone','Technical data']},
-  {id:'vimar-arke', brand:'Vimar', year:'2026', title:'Vimar Arké Wiring Devices Catalogue', cat:'switches', cover:'assets/vimar-arke.jpg', size:'PDF · 13.9 MB', pdf:'https://cdn.shopify.com/s/files/1/0755/9872/5419/files/Arke_Catalogue-compressed.pdf?v=1690339251',
+  {id:'vimar-arke', brand:'Vimar', year:'2026', title:'Vimar Arké Wiring Devices Catalogue', cat:'switches', cover:'assets/vimar-arke.jpg', size:'PDF · 8.3 MB', pdf:'https://cdn.shopify.com/s/files/1/0755/9872/5419/files/Arke_Catalogue-compressed.pdf?v=1690339251',
    summary:'Contemporary residential and commercial switches, dimmers, and connected control modules.',
    toc:['Switches and dimmers','Socket outlets','Connected control modules','Cover plates and finishes','Technical data']},
-  {id:'vimar-plana', brand:'Vimar', year:'2026', title:'Vimar Plana Wiring Devices Catalogue', cat:'switches', cover:'assets/vimar-plana.jpg', size:'PDF · 13.4 MB', pdf:'https://cdn.shopify.com/s/files/1/0755/9872/5419/files/Plana_Catalogue-compressed.pdf?v=1690339251',
+  {id:'vimar-plana', brand:'Vimar', year:'2026', title:'Vimar Plana Wiring Devices Catalogue', cat:'switches', cover:'assets/vimar-plana.jpg', size:'PDF · 7.0 MB', pdf:'https://cdn.shopify.com/s/files/1/0755/9872/5419/files/Plana_Catalogue-compressed.pdf?v=1690339251',
    summary:'Minimalist flush-mounted switches and sockets for residential and hospitality interiors.',
    toc:['Flush-mounted switches','Socket outlets','Hospitality controls','Cover plates and finishes','Technical data']}
 ];
@@ -466,7 +488,7 @@ function catLabel(id){ for (var i=0;i<CATEGORIES.length;i++) if (CATEGORIES[i].i
 function byId(id){ for (var i=0;i<CATALOGUES.length;i++) if (CATALOGUES[i].id===id) return CATALOGUES[i]; return null; }
 
 /* ---------- Tabs ---------- */
-var state = {cat:'all', q:''};
+var state = {cat:'all', brand:'', q:''};
 var tabsEl = $('#tabs');
 tabsEl.innerHTML = CATEGORIES.map(function(c){
   var n = c.id==='all' ? CATALOGUES.length : CATALOGUES.filter(function(x){return x.cat===c.id;}).length;
@@ -499,7 +521,7 @@ grid.innerHTML = CATALOGUES.map(function(c){
 }).join('');
 
 var items = Array.prototype.slice.call(grid.children);
-var countEl = $('#count'), emptyEl = $('#empty'), searchEl = $('#search');
+var countEl = $('#count'), emptyEl = $('#empty'), searchEl = $('#search'), brandEl = $('#brand-filter');
 
 function baseCols(){
   if (matchMedia('(min-width:1280px)').matches) return 4;
@@ -522,26 +544,45 @@ function applyFilter(){
   var q = state.q.trim().toLowerCase(), n = 0;
   items.forEach(function(li){
     var okCat = state.cat==='all' || li.dataset.category===state.cat;
+    var okBrand = !state.brand || li.dataset.brand===state.brand;
     var hay = (li.dataset.brand+' '+li.dataset.title).toLowerCase();
-    var ok = okCat && (!q || hay.indexOf(q) !== -1);
+    var ok = okCat && okBrand && (!q || hay.indexOf(q) !== -1);
     li.hidden = !ok;
     if (ok) n++;
   });
   countEl.textContent = n + (n===1 ? ' catalogue' : ' catalogues');
   emptyEl.classList.toggle('is-on', n===0);
-  if (n===0) $('#empty-msg').textContent = q ? 'No catalogues match “'+state.q.trim()+'” in this category.' : 'No catalogues in this category.';
+  if (n===0){
+    var parts = [];
+    if (state.brand) parts.push(state.brand);
+    if (state.cat !== 'all') parts.push(catLabel(state.cat));
+    var scope = parts.length ? ' in '+parts.join(' · ') : '';
+    $('#empty-msg').textContent = q ? 'No catalogues match “'+state.q.trim()+'”'+scope+'.' : 'No catalogues found'+scope+'.';
+  }
   balanceCols(n);
 }
 
+function setCat(id){
+  state.cat = id;
+  tabsEl.querySelectorAll('.tab').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.cat===id)); });
+}
 tabsEl.addEventListener('click', function(e){
   var t = e.target.closest('.tab'); if (!t) return;
-  state.cat = t.dataset.cat;
-  tabsEl.querySelectorAll('.tab').forEach(function(b){ b.setAttribute('aria-pressed', String(b===t)); });
+  setCat(t.dataset.cat);
   t.scrollIntoView({block:'nearest', inline:'nearest'});
   applyFilter();
 });
+brandEl.addEventListener('change', function(){ state.brand = brandEl.value; applyFilter(); });
 searchEl.addEventListener('input', function(){ state.q = searchEl.value; applyFilter(); });
-$('#clear').addEventListener('click', function(){ searchEl.value=''; state.q=''; applyFilter(); searchEl.focus(); });
+/* Reset filters: category -> All, brand -> All Brands, search -> empty */
+$('#clear').addEventListener('click', function(){
+  setCat('all');
+  var first = tabsEl.querySelector('.tab'); if (first) first.scrollIntoView({block:'nearest', inline:'nearest'});
+  brandEl.value = ''; state.brand = '';
+  searchEl.value = ''; state.q = '';
+  applyFilter();
+  searchEl.focus();
+});
 ['(min-width:560px)','(min-width:900px)','(min-width:1280px)'].forEach(function(m){
   var mq = matchMedia(m), fn = function(){ applyFilter(); };
   if (mq.addEventListener) mq.addEventListener('change', fn); else mq.addListener(fn);
